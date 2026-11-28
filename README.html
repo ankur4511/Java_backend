@@ -1,105 +1,244 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Student Management System | README</title>
-  <style>
-    :root{--bg:#f5f7fb;--card:#fff;--text:#172033;--muted:#5c667a;--accent:#2563eb;--line:#e4e9f2;--code:#111827}
-    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 Arial,Helvetica,sans-serif}
-    .wrap{max-width:980px;margin:38px auto;padding:0 20px}.hero{background:linear-gradient(135deg,#172554,#2563eb);color:#fff;padding:42px;border-radius:18px;margin-bottom:22px}
-    .hero h1{font-size:2.2rem;line-height:1.2;margin:0 0 12px}.hero p{margin:0;color:#dbeafe}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.chip{background:#ffffff20;border:1px solid #ffffff45;padding:5px 11px;border-radius:20px;font-size:.86rem}
-    section{background:var(--card);padding:26px 30px;margin:18px 0;border:1px solid var(--line);border-radius:14px;box-shadow:0 5px 18px #17255408}h2{font-size:1.35rem;margin:0 0 14px;color:#17316d}h3{font-size:1.05rem;margin:20px 0 8px}p{margin:8px 0}ul{padding-left:22px}li{margin:5px 0}.muted{color:var(--muted)}
-    code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:#eef2ff;padding:2px 5px;border-radius:5px;font-size:.92em}pre{background:var(--code);color:#e5e7eb;padding:17px 19px;border-radius:10px;overflow:auto;font-size:.9rem;line-height:1.55}pre code{background:none;color:inherit;padding:0}
-    table{width:100%;border-collapse:collapse;margin:10px 0 4px;font-size:.94rem}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#f1f5ff;color:#1e3a8a}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}.note{background:#fff8e7;border-left:4px solid #e6a23c;padding:12px 15px;border-radius:7px;color:#674b13}.footer{text-align:center;color:var(--muted);padding:20px}
-    @media(max-width:640px){.hero{padding:28px 22px}.hero h1{font-size:1.75rem}section{padding:21px 18px;overflow-wrap:anywhere}table{font-size:.85rem}th,td{padding:8px}}
-  </style>
-</head>
-<body>
-<div class="wrap">
-  <header class="hero">
-    <h1>Student Management System</h1>
-    <p>A Java Spring Boot backend application for managing student and course records through REST APIs, MySQL, and Spring Data JPA.</p>
-    <div class="chips"><span class="chip">Java 25</span><span class="chip">Spring Boot 4.1.1</span><span class="chip">Spring Data JPA</span><span class="chip">MySQL</span><span class="chip">Spring Security</span><span class="chip">Maven</span></div>
-  </header>
+# Student Management System
 
-  <section><h2>About the Project</h2><p>This project provides REST endpoints to create, retrieve, update, and delete student records. It also supports searching students by name or email, pagination, sorting by name, and associating courses with students.</p></section>
+A backend application developed using **Java and Spring Boot** to manage student and course information. The project provides REST APIs for student management, database operations, searching, pagination, sorting, and security.
 
-  <section><h2>Technologies Used</h2><ul><li>Java 25</li><li>Spring Boot 4.1.1</li><li>Spring Web MVC</li><li>Spring Data JPA</li><li>Hibernate</li><li>MySQL Connector/J</li><li>Spring Security with HTTP Basic authentication</li><li>Spring Boot Validation</li><li>Maven</li></ul></section>
+## 🚀 Technologies Used
 
-  <section><h2>Features</h2><ul><li>Student CRUD operations.</li><li>Search students by exact name, partial name, and email.</li><li>Pagination of student records.</li><li>Sorting student records by name.</li><li>One-to-Many relationship between Student and Course.</li><li>Add courses to an existing student and retrieve all courses.</li><li>Validation for non-empty student name and valid, non-empty email.</li><li>Global exception handler for validation errors.</li><li>HTTP Basic authentication for protected endpoints.</li></ul></section>
+- Java 25
+- Spring Boot 4.1.1
+- Spring Web MVC
+- Spring Data JPA
+- MySQL
+- Spring Security
+- Spring Validation
+- Maven
 
-  <section><h2>Project Structure</h2><pre><code>Java_backend/
+## ✨ Features
+
+### 1. Student Management (CRUD)
+- Add new students.
+- Retrieve all students.
+- Retrieve student details by ID.
+- Update student information.
+- Delete student records.
+
+### 2. Search Functionality
+- Search students by name.
+- Search students using partial name matching.
+- Search students by email.
+
+### 3. Pagination and Sorting
+- Retrieve students using pagination.
+- Sort student records by name.
+
+### 4. Course Management
+- Add courses to existing students.
+- Retrieve all courses.
+- Maintain a One-to-Many relationship between Student and Course.
+
+### 5. Validation and Exception Handling
+- Student name cannot be empty.
+- Student email cannot be empty.
+- Email format validation.
+- Global exception handling for validation errors.
+
+### 6. Security
+- Spring Security integration.
+- HTTP Basic Authentication.
+- CSRF protection disabled for the REST API.
+- Public access to the `/hello` endpoint; other endpoints require authentication.
+
+## 📁 Project Structure
+
+```text
+Java_backend/
+│
 ├── src/
 │   ├── main/
 │   │   ├── java/com/example/uit067/studentmanagement/
+│   │   │   │
 │   │   │   ├── config/
 │   │   │   │   └── SecurityConfig.java
+│   │   │   │
 │   │   │   ├── controller/
 │   │   │   │   └── HelloController.java
+│   │   │   │
 │   │   │   ├── exception/
 │   │   │   │   └── GlobalExceptionHandler.java
+│   │   │   │
 │   │   │   ├── repository/
 │   │   │   │   ├── StudentRepository.java
 │   │   │   │   └── CourseRepository.java
-│   │   │   ├── Course.java
+│   │   │   │
 │   │   │   ├── Student.java
+│   │   │   ├── Course.java
 │   │   │   └── StudentManagementApplication.java
+│   │   │
 │   │   └── resources/
 │   │       └── application.properties
+│   │
 │   └── test/
+│
+├── pom.xml
 ├── mvnw
-├── mvnw.cmd
-└── pom.xml</code></pre></section>
+└── README.md
+```
 
-  <section><h2>Prerequisites</h2><ul><li>JDK 25</li><li>MySQL Server</li><li>Git</li><li>IntelliJ IDEA, Eclipse, or VS Code (optional)</li></ul></section>
+## ⚙️ Installation and Setup
 
-  <section><h2>Installation and Setup</h2><h3>1. Clone the repository</h3><pre><code>git clone https://github.com/ankur4511/Java_backend.git
-cd Java_backend</code></pre><h3>2. Configure MySQL</h3><p>Open <code>src/main/resources/application.properties</code> and set your local MySQL username and password. The configured JDBC URL creates the <code>studentdb</code> database if it does not already exist.</p><pre><code>spring.datasource.url=jdbc:mysql://localhost:3306/studentdb?createDatabaseIfNotExist=true&amp;useSSL=false&amp;allowPublicKeyRetrieval=true&amp;serverTimezone=UTC
+### Prerequisites
+
+- Java JDK 25
+- MySQL Server
+- IntelliJ IDEA or VS Code
+- Maven
+
+### 1. Clone Repository
+
+```bash
+git clone https://github.com/ankur4511/Java_backend.git
+```
+
+### 2. Navigate to Project
+
+```bash
+cd Java_backend
+```
+
+### 3. Configure MySQL
+
+Open `src/main/resources/application.properties` and configure your database credentials.
+
+```properties
+spring.datasource.url=jdbc:mysql://localhost:3306/studentdb?createDatabaseIfNotExist=true
 spring.datasource.username=root
 spring.datasource.password=YOUR_PASSWORD
 
 spring.jpa.hibernate.ddl-auto=update
-spring.jpa.show-sql=true</code></pre><h3>3. Run the application</h3><p><strong>macOS / Linux</strong></p><pre><code>chmod +x mvnw
-./mvnw spring-boot:run</code></pre><p><strong>Windows</strong></p><pre><code>mvnw.cmd spring-boot:run</code></pre><p>The application is configured to run at <code>http://localhost:8081</code>.</p></section>
+spring.jpa.show-sql=true
+```
 
-  <section><h2>REST API Endpoints</h2><h3>General and Student APIs</h3><table><thead><tr><th>HTTP</th><th>Endpoint</th><th>Purpose</th></tr></thead><tbody>
-    <tr><td>GET</td><td><code>/hello</code></td><td>Returns a welcome message (public endpoint).</td></tr>
-    <tr><td>GET</td><td><code>/student</code></td><td>Returns a sample student.</td></tr>
-    <tr><td>GET</td><td><code>/students</code></td><td>Returns all students.</td></tr>
-    <tr><td>POST</td><td><code>/students</code></td><td>Creates a student.</td></tr>
-    <tr><td>GET</td><td><code>/students/{id}</code></td><td>Returns a student by ID.</td></tr>
-    <tr><td>PUT</td><td><code>/students/{id}</code></td><td>Updates a student's name and email.</td></tr>
-    <tr><td>DELETE</td><td><code>/students/{id}</code></td><td>Deletes a student by ID.</td></tr>
-    <tr><td>GET</td><td><code>/login</code></td><td>Returns a login API test message (protected).</td></tr>
-  </tbody></table>
-  <h3>Search, Pagination, and Sorting</h3><table><thead><tr><th>HTTP</th><th>Endpoint</th><th>Purpose</th></tr></thead><tbody>
-    <tr><td>GET</td><td><code>/students/search/name/{name}</code></td><td>Searches by exact name.</td></tr>
-    <tr><td>GET</td><td><code>/students/search/name/contains/{keyword}</code></td><td>Searches by partial name.</td></tr>
-    <tr><td>GET</td><td><code>/students/search/email/{email}</code></td><td>Searches by email.</td></tr>
-    <tr><td>GET</td><td><code>/students/page</code></td><td>Returns a page of students using Spring Pageable parameters.</td></tr>
-    <tr><td>GET</td><td><code>/students/sort/name</code></td><td>Returns students sorted by name.</td></tr>
-  </tbody></table>
-  <h3>Course APIs</h3><table><thead><tr><th>HTTP</th><th>Endpoint</th><th>Purpose</th></tr></thead><tbody>
-    <tr><td>GET</td><td><code>/courses</code></td><td>Returns all courses.</td></tr>
-    <tr><td>POST</td><td><code>/students/{studentId}/courses</code></td><td>Adds a course to the specified student.</td></tr>
-  </tbody></table>
-  <p class="muted">All endpoints other than the permitted GET <code>/hello</code> endpoint require HTTP Basic authentication.</p></section>
+### 4. Run the Application
 
-  <section><h2>Example Requests</h2><h3>Create a student</h3><p><code>POST /students</code></p><pre><code>{
+For Mac/Linux:
+
+```bash
+./mvnw spring-boot:run
+```
+
+For Windows:
+
+```bash
+mvnw.cmd spring-boot:run
+```
+
+Application runs at:
+
+`http://localhost:8081`
+
+## 🔗 API Endpoints
+
+### Student APIs
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/hello` | Welcome message |
+| GET | `/student` | Get sample student |
+| GET | `/students` | Get all students |
+| POST | `/students` | Add a student |
+| GET | `/students/{id}` | Get student by ID |
+| PUT | `/students/{id}` | Update student |
+| DELETE | `/students/{id}` | Delete student |
+
+### Search APIs
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/students/search/name/{name}` | Search by exact name |
+| GET | `/students/search/name/contains/{keyword}` | Search by partial name |
+| GET | `/students/search/email/{email}` | Search by email |
+
+### Pagination and Sorting
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/students/page` | Paginated student records |
+| GET | `/students/sort/name` | Sort students by name |
+
+Example:
+
+`http://localhost:8081/students/page?page=0&size=5`
+
+### Course APIs
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/courses` | Get all courses |
+| POST | `/students/{studentId}/courses` | Add course to a student |
+
+## 📝 Sample JSON
+
+### Add Student
+
+POST `/students`
+
+```json
+{
   "name": "Rahul",
   "email": "rahul@example.com"
-}</code></pre><h3>Add a course to student ID 1</h3><p><code>POST /students/1/courses</code></p><pre><code>{
+}
+```
+
+### Add Course
+
+POST `/students/1/courses`
+
+```json
+{
   "courseName": "Java Programming",
   "credits": 4
-}</code></pre><h3>Pagination example</h3><p><code>GET /students/page?page=0&amp;size=5</code></p></section>
+}
+```
 
-  <section><h2>Security</h2><p>The application uses Spring Security with HTTP Basic authentication. The GET <code>/hello</code> endpoint is public; all other requests require authentication. CSRF protection is disabled in the configured REST security chain.</p><p>The current local development properties define username <code>admin</code> and password <code>admin123</code>. Change these credentials and avoid committing real secrets before deploying the application.</p></section>
+## 🔐 Authentication
 
-  <section><h2>Database and Entity Relationship</h2><p>The application uses MySQL database <code>studentdb</code>. Hibernate is configured with <code>spring.jpa.hibernate.ddl-auto=update</code>.</p><p>A Student can have multiple Course records (One-to-Many), and each Course belongs to one Student (Many-to-One).</p></section>
+The application uses Spring Security with HTTP Basic Authentication.
 
-  <section><h2>Author</h2><p><strong>Ankur Jaiswal</strong></p><p>GitHub: <a href="https://github.com/ankur4511" target="_blank" rel="noopener">github.com/ankur4511</a></p><p>Repository: <a href="https://github.com/ankur4511/Java_backend" target="_blank" rel="noopener">Java_backend</a></p></section>
-  <div class="footer">Student Management System · Java Backend Project</div>
-</div>
-</body>
-</html>
+Default development credentials configured in `application.properties`:
+
+- Username: `admin`
+- Password: `admin123`
+
+**Note:** Change these credentials before deploying the application. Do not commit real database passwords or production credentials to GitHub.
+
+## 🗄️ Database
+
+Database: MySQL
+
+Database name: `studentdb`
+
+Tables are managed using Hibernate and Spring Data JPA.
+
+## 🎯 Learning Objectives
+
+This project demonstrates practical implementation of:
+
+- Java Backend Development
+- Spring Boot REST API Development
+- Spring Data JPA and Hibernate
+- MySQL Database Integration
+- CRUD Operations
+- Entity Relationships
+- Spring Security
+- Validation and Exception Handling
+- Pagination and Sorting
+
+## 👨‍💻 Author
+
+**Ankur Jaiswal**
+
+GitHub: https://github.com/ankur4511
+
+---
+
+⭐ If you find this project useful, consider giving it a star!
